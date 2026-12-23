@@ -1,0 +1,22 @@
+name: Recopie de l'appli Lille
+# L'appli Lille est refabriquée 3 fois par jour dans le dépôt principal (flux automatique) ; on la recopie ici ensuite.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 7,13,19 * * *'
+    - cron: '7 1 * * *'
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recopie
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: python3 sync.py
+      - name: Publication
+        run: |
+          git config user.name "MetropoleInTheAir"; git config user.email "contact@metropoleintheair.com"
+          git add -A
+          git diff --cached --quiet && echo "Rien de nouveau" && exit 0
+          git commit -m "Appli Lille : recopie du $(date -u +'%F %H:%M')" && git push
