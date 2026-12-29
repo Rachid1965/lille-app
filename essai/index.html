@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
 <base href="/">
+<meta charset="utf-8">
 <script>/* 22/12/2026 : lien d'aperçu (?apercu=1) gardé jusqu'à la fermeture de l'onglet, car le guide retire ce paramètre de l'adresse (rechargement, langue) */
 (function(){try{var q=new URLSearchParams(location.search);if(q.get('apercu')==='1')sessionStorage.setItem('ita-apercu','1');else if(sessionStorage.getItem('ita-apercu')==='1'){q.set('apercu','1');history.replaceState(null,'',location.pathname+'?'+q+location.hash)}}catch(e){}})();</script>
 <script>/* 27/12/2026 : on note dès l'arrivée si la personne vient d'un lien vers une ville (?m=, ?c=, #) ou vers « La nuit » (?nuit=1), car le guide nettoie ensuite l'adresse */
@@ -355,8 +355,8 @@ var b=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){tr
 <p id="ftnote">Lambersart et Marcq-en-Barœul : peu de rendez-vous confirmés sur la période à ce jour, la sélection s'étoffe chaque jour. <a href="https://www.metropoleintheair.com/mentions-legales">Mentions légales</a></p>
 </div></footer>
 
-<script src="guide-data.js?v=075c1740"></script>
-<script src="haut.js?v=1b7c94a5"></script>
+<script src="guide-data.js?v=4640b4c6"></script>
+<script src="haut.js?v=e7f34bcd"></script>
 <script>if(!window.ITA_G)document.write('<p style="padding:24px;text-align:center;font-family:sans-serif">Le guide se recharge, merci de réessayer dans un instant.</p>')</script>
 <script>if(window.ITA_G){
 // ===== Langue (fr / en / nl / de / es) =====
@@ -811,7 +811,7 @@ window.__itaLive(_lzW||metro);
 </div>
 
 <!--GUIDE:END-->
-<script src="recherche_haut.js?v=baa12eca" defer></script>
+<script src="recherche_haut.js?v=15373d7a" defer></script>
 <script src="https://app.metropoleintheair.com/data/guide/recherche.js" defer></script>
 <script src="recherche_tout.js?v=9b32b605" defer></script>
 <script src="https://app.metropoleintheair.com/data/guide/fin_en_cours.js" defer></script>
@@ -863,21 +863,6 @@ function go(){prot(document.body);new MutationObserver(function(ms){ms.forEach(f
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
 })();</script>
 <script src="https://app.metropoleintheair.com/natif.js" defer></script><script>window.ITA_SPORT={key:"lille",home:[50.6369,3.0635],commune:"Lille"}</script><script src="https://app.metropoleintheair.com/data/sport/sport.js?v=9" defer></script><script>window.ITA_METRO="lille"</script><script src="https://app.metropoleintheair.com/data/guide/contacts.js?v=1" defer></script>
-<script>window.ITA_MOD={nuit:'lille',guide:1,apres:'header.top',jour:'#pour-vous,section.sec',cpt:'.cptT b',filtre:function(){var b=document.querySelector('#cities button[aria-pressed=true]');if(!b||!b.dataset.c)return null;var c=b.dataset.c,T=window.itaTER||{},K=c.indexOf('t_')===0?((T[c]||{}).k||[]):[c];if(!K.length)return null;
- var nz=function(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'')},MAP={};[].forEach.call(document.querySelectorAll('#cities button'),function(x){if(x.dataset.c&&x.dataset.c.indexOf('t_')!==0)MAP[nz(x.textContent)]=x.dataset.c});
- var lab=(b.querySelector('.nm')||b).textContent.trim();return {lab:lab,test:function(s){var k=MAP[nz(String(s.c||'').split(' · ')[0])];return K.indexOf(k)>=0}}},v:{fr:'Lille et sa métropole',en:'Lille and its metropolis',nl:'Rijsel en de metropool',de:'Lille und Umgebung',es:'Lille y su metrópolis'}}</script>
-<script>/* bas de page court (29/12/2026, demande de Christophe) : une ligne, le reste dans « Infos et mentions » */
-(function(){var W={fr:['ⓘ Infos, sources et mentions','Fermer'],en:['ⓘ Info, sources and legal notice','Close'],nl:['ⓘ Info, bronnen en wettelijke vermeldingen','Sluiten'],de:['ⓘ Infos, Quellen und Impressum','Schließen'],es:['ⓘ Información, fuentes y aviso legal','Cerrar']};
-function lg(){var l=(document.documentElement.lang||'fr').slice(0,2);return W[l]?l:'fr'}
-function go(){var w=document.querySelector('footer.ft .w');if(!w)return;var bx=document.getElementById('ftX');
- if(!bx){var top=document.createElement('p');top.className='ftC';top.innerHTML='<b>MetropoleInTheAir</b>-Lille · <button type="button" id="ftB"></button>';bx=document.createElement('div');bx.id='ftX';bx.hidden=true;w.insertBefore(bx,w.firstChild);w.insertBefore(top,bx);
-  document.getElementById('ftB').onclick=function(){bx.hidden=!bx.hidden;lab()};var st=document.createElement('style');st.textContent='.ftC{margin:4px 0}#ftB{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:40px}#ftX{font-size:12px;opacity:.9}';document.head.appendChild(st)}
- var ft=w.parentNode,tc=w.querySelector('.ftC');[].slice.call(ft.children).forEach(function(e){if(e!==w&&!e.dataset.mv){e.dataset.mv=1;var a2=e.tagName==='A'?e:e.querySelector('a');if(a2){tc.appendChild(document.createTextNode(' · '));a2.style.cssText='color:inherit;font-size:inherit';tc.appendChild(a2)}if(e!==a2)e.remove()}});
- var vu={};[].slice.call(w.children).forEach(function(e){if(e===bx||e.className==='ftC')return;bx.appendChild(e)});
- [].slice.call(bx.children).forEach(function(e){var t=e.textContent.trim().slice(0,40);if(vu[t])e.remove();else vu[t]=1});lab()}
-function lab(){var b=document.getElementById('ftB'),x=document.getElementById('ftX');var t=x&&!x.hidden?W[lg()][1]:W[lg()][0];if(b&&b.textContent!==t)b.textContent=t}
-go();addEventListener('load',function(){go();setTimeout(go,1500)});var f=document.querySelector('footer.ft');if(f)new MutationObserver(function(){setTimeout(go,0)}).observe(f,{childList:true,subtree:true});
-new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
-<script src="https://app.metropoleintheair.com/data/apps/modele-nuit.js?v=4"></script>
+<script src="jour_nuit.js?v=cc6dcf04"></script><script src="essai/jour_ville.js?v=1"></script><script src="https://app.metropoleintheair.com/data/apps/modele-nuit.js?v=4"></script>
 </body>
 </html>
