@@ -1,10 +1,10 @@
 name: Recopie de l'appli Lille
-# L'appli Lille est refabriquée 3 fois par jour dans le dépôt principal (flux automatique) ; on la recopie ici ensuite.
+# L'appli Lille est fabriquée dans le dépôt principal ; on la recopie ici toutes les 10 minutes (seulement si elle a changé).
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7 7,13,19 * * *'
-    - cron: '7 1 * * *'
+    # 2/01/2027 (Christophe : « fais-le automatiquement à chaque modification ») : toutes les 10 minutes ; rien n'est publié si rien n'a changé
+    - cron: '*/10 * * * *'
 permissions: { contents: write }
 jobs:
   sync:
