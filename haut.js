@@ -13,7 +13,8 @@ function F(n){return n.toLocaleString(t[10],{useGrouping:'always'})}
 function terOf(c){for(var k in TER)if(TER[k].k.indexOf(c)>=0)return k;return ''}
 /* liste « Où ? » : métropole, puis chaque territoire et ses communes (avec le nombre d'événements) */
 window.itaFV=function(C,esc,lang){var x=TX[lang]||TX.fr;var h='<option value="">'+esc(x[7])+'</option>';
- for(var k in TER){h+='<optgroup label="'+esc(TER[k].n)+'">'+(TER[k].k.length>1?'<option value="'+k+'">'+esc(TER[k].n)+' · '+esc(x[8].toLowerCase())+'</option>':'')+TER[k].k.map(function(c){return '<option value="'+c+'">'+esc(C[c][0])+'</option>'}).join('')+'</optgroup>'}return h};
+ /* 2/01/2027 (Christophe : « c'est fouillis ») : « Où ? » ne propose d'abord que la métropole et les 8 territoires ; un territoire choisi liste ses communes */
+ for(var k in TER){h+='<option value="'+k+'">'+esc(TER[k].n)+'</option>'}return h};
 function count(){var A=window.itaL,d=A.day;N={};TOT=0;A.E.forEach(function(e){if((e[9]||A.ND(e[0]))<d)return;var c=A.cityOf(e[3]);if(!c)return;N[c]=(N[c]||0)+1;TOT++});
  for(var k in TER)N[k]=TER[k].k.reduce(function(s,c){return s+(N[c]||0)},0)}
 window.itaVis=function(k){var A=window.itaL;return !A||!!N[k]||A.city===k};
@@ -60,7 +61,7 @@ function draw(){var A=window.itaL;if(!A)return;L=TX[A.LANG]?A.LANG:'fr';t=TX[L];
  if(c){var a=el('button','all','↩ '+t[7]);a.type='button';a.dataset.t='';g.appendChild(a)}
  for(var q in TER){var b=el('button');b.type='button';b.dataset.t=q;b.setAttribute('aria-pressed',String(q===c));b.appendChild(el('span','fl',TER[q].i));var y=el('span','b');y.appendChild(el('span','nm',TER[q].n));y.appendChild(el('span','sb',TER[q].r));b.appendChild(y);b.appendChild(el('span','n',F(N[q])));g.appendChild(b)}
  // « Où ? » : une fois un territoire choisi, seulement ses communes
- var fv=document.getElementById('fv');if(fv){var kk=c?(k||''):'',ks=kk+'|'+L;if(fv.dataset.ter!==ks){var E=function(x){return String(x).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};fv.innerHTML=!kk?window.itaFV(A.C,E,L):'<option value="">↩ '+E(t[7])+'</option>'+(TER[kk].k.length>1?'<option value="'+kk+'">'+E(TER[kk].n)+' · '+E(TX[L][8].toLowerCase())+'</option>':'')+TER[kk].k.map(function(x){return '<option value="'+x+'">'+E(A.C[x][0])+'</option>'}).join('');fv.dataset.ter=ks}fv.value=c||''}
+ var fv=document.getElementById('fv');if(fv){var kk=c?(k||''):'',ks=kk+'|'+L;if(fv.dataset.ter!==ks){var E=function(x){return String(x).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};fv.innerHTML=!kk?window.itaFV(A.C,E,L):'<option value="">↩ '+E(t[7])+'</option>'+(TER[kk].k.length>1?'<option value="'+kk+'">'+E(TER[kk].n)+' · '+E(L==='de'?TX[L][8].charAt(0).toLowerCase()+TX[L][8].slice(1):TX[L][8].toLowerCase())+'</option>':'')+TER[kk].k.map(function(x){return '<option value="'+x+'">'+E(A.C[x][0])+'</option>'}).join('');fv.dataset.ter=ks}fv.value=c||''}
  // nombres dans « Où ? »
  if(fv)[].forEach.call(fv.options,function(o){if(!o.value)return;if(!o.dataset.b)o.dataset.b=o.textContent;var w=o.dataset.b+(N[o.value]?' ('+F(N[o.value])+')':'');if(o.textContent!==w)o.textContent=w});
  vide()}
